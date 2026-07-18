@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    color: #39ff14;
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* CRT screen effect */
+#crt {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,0.03),
+            rgba(255,255,255,0.03) 1px,
+            transparent 1px,
+            transparent 3px
+        );
+    z-index: 5;
+}
+
+/* Main terminal box */
+.container {
+    width: 90%;
+    max-width: 800px;
+    border: 2px solid #39ff14;
+    padding: 30px;
+    text-align: center;
+    box-shadow:
+        0 0 10px #39ff14,
+        inset 0 0 20px rgba(57,255,20,0.2);
+    animation: flicker 3s infinite;
+}
+
+/* Title */
+h1 {
+    color: #ff4fd8;
+    font-size: 2.2rem;
+    text-shadow:
+        0 0 10px #ff4fd8,
+        0 0 20px #ff4fd8;
+    cursor: pointer;
+}
+
+.subtitle {
+    color: #39ff14;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+button {
+    background: transparent;
+    color: #39ff14;
+    border: 2px solid #39ff14;
+    padding: 12px 25px;
+    margin: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #39ff14;
+    color: black;
+    box-shadow:
+        0 0 15px #39ff14;
+}
+
+.buttons {
+    margin-top: 25px;
+}
+
+/* Terminal output */
+#output {
+    text-align: left;
+    min-height: 160px;
+    padding: 20px;
+    border: 1px dashed #39ff14;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+/* Spotify */
+#spotify {
+    margin-top: 30px;
+    border-top: 1px solid #ff4fd8;
+    padding-top: 20px;
+}
+
+#spotify h2 {
+    color: #ff4fd8;
+}
+
+/* Ending */
+#ending {
+    margin-top: 30px;
+    color: #ff4fd8;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Hidden sections */
+.hidden {
+    display: none;
+}
+
+
+/* Boot animation */
+@keyframes flicker {
+
+    0%, 19%, 21%, 100% {
+        opacity: 1;
+    }
+
+    20% {
+        opacity: 0.7;
+    }
+
+}
+
+
+/* Glowing cursor effect */
+#output::after {
+    content: "_";
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+
+/* Mobile */
+@media(max-width:600px){
+
+    .container {
+        padding:20px;
+        width:95%;
+    }
+
+    h1 {
+        font-size:1.5rem;
+    }
+
+    button {
+        width:90%;
+    }
+
+}
